@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://julien-dubuc.github.io/sitemap.xml
+Sitemap: https://julien-dubuc.github.io/portfolio/sitemap.xml
+Sitemap: https://julien-dubuc.github.io/bibliotheque/sitemap.xml
