@@ -26,7 +26,7 @@
     *{box-sizing:border-box;margin:0}
     html{scroll-behavior:smooth;background:#000}
     body{color:#f5f5f7;font-family:Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
-    img{display:block;max-width:100%}
+    img{display:block;max-width:100%;height:auto}
     a{color:inherit;text-decoration:none}
     a:focus-visible,button:focus-visible{outline:2px solid var(--o);outline-offset:3px}
     .wrap{width:min(1200px,100% - 40px);margin-inline:auto}
@@ -62,28 +62,31 @@
     h1 span{display:block;width:fit-content;padding:0 .08em .08em 0;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
     .role{margin-top:20px;max-width:31ch;font-size:clamp(1.15rem,1.7vw,1.45rem);line-height:1.42;color:#d2d2d8}
     .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-    .photos{position:relative;height:min(600px,47vw)}
-    .photos img{position:absolute;object-fit:cover;border-radius:28px;box-shadow:0 40px 80px -24px #000,0 0 0 1px rgb(255 255 255/.13)}
-    .photos .me{z-index:2;left:20%;top:8%;width:57%;height:82%;box-shadow:0 40px 90px -20px #000,0 0 0 4px #000,0 0 0 6px var(--o)}
-    .photos .r1{left:-3%;top:0;width:44%;height:54%;transform:rotate(-7deg)}
-    .photos .r2{right:-2%;bottom:-3%;width:33%;height:36%;transform:rotate(6deg);z-index:3}
+    /* Grande photo + portrait rond */
+    .photos{position:relative;justify-self:end;width:min(100%,500px,40px + 58svh)}
+    .photos .big{width:100%;object-position:50% 40%;aspect-ratio:4/5;object-fit:cover;border-radius:36px;box-shadow:0 50px 90px -30px #000,0 0 0 1px rgb(255 255 255/.14)}
+    .photos .me{position:absolute;left:-10%;bottom:6%;width:38%;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:5px solid #000;box-shadow:0 0 0 3px var(--o),0 24px 60px -10px #000}
 
     section{padding-top:clamp(56px,8vw,104px)}
     h2{font-size:clamp(2rem,4.4vw,3.5rem);font-weight:750;line-height:1.04;letter-spacing:-.045em;text-wrap:balance}
     .lead{margin-top:14px;max-width:46ch;color:#c9c9d0;font-size:1.06rem}
     .panel{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:36px;background:var(--card)}
 
-    /* Portfolio */
-    .port .bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
-    .port::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(0 0 0/.92) 8%,rgb(0 0 0/.6) 42%,rgb(0 0 0/.05) 75%),linear-gradient(0deg,rgb(0 0 0/.95) 14%,transparent 58%)}
-    .port .txt{padding:clamp(28px,5vw,60px) clamp(24px,5vw,60px) 0;max-width:620px}
-    .port .btn{margin-top:26px}
-    .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:clamp(48px,7vw,96px) clamp(20px,2.4vw,28px) clamp(20px,2.4vw,28px)}
-    .thumbs a{position:relative;overflow:hidden;border-radius:20px;aspect-ratio:4/3;box-shadow:0 0 0 1px rgb(255 255 255/.18)}
+    /* Hackathon et projets */
+    .port{padding:clamp(14px,1.8vw,22px)}
+    .duo{display:grid;grid-template-columns:1fr 1.3fr;align-items:center;gap:clamp(20px,3vw,44px)}
+    .port .txt{padding:20px 0 20px clamp(10px,2.8vw,40px)}
+    .port .btn{margin-top:28px}
+    .port .pic{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px}
+    .proj{padding:clamp(24px,3.4vw,42px)}
+    .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px}
+    .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(22px,2.6vw,34px)}
+    .thumbs a{overflow:hidden;border-radius:18px;background:#1a1a1d;transition:background .25s}
+    .thumbs .im{overflow:hidden;aspect-ratio:16/10}
     .thumbs img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-    .thumbs a::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgb(0 0 0/.88))}
-    .thumbs b{position:absolute;z-index:1;left:15px;right:12px;bottom:12px;font-size:.95rem;line-height:1.25;font-weight:650}
-    .thumbs a:hover{box-shadow:0 0 0 2px var(--o)}
+    .thumbs b{display:block;padding:13px 16px 15px;font-size:.96rem;line-height:1.25;font-weight:650}
+    .thumbs a:hover{background:#2a2a2e}
+    .thumbs a:hover b{color:var(--o2)}
 
     /* Bibliothèque */
     .lib{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:24px;padding:clamp(28px,5vw,60px);background:radial-gradient(560px 380px at 78% 70%,rgb(255 138 31/.3),transparent 72%),#120b06}
@@ -115,30 +118,30 @@
     }
     @media(prefers-reduced-motion:no-preference){
       .hero .txt>*{animation:up .8s both cubic-bezier(.2,.8,.2,1);animation-delay:calc(var(--i,0)*90ms)}
-      .photos .r1{animation:l 1s .25s both cubic-bezier(.2,.8,.2,1)}
-      .photos .r2{animation:r 1s .35s both cubic-bezier(.2,.8,.2,1)}
+      .photos{animation:up 1s .2s both cubic-bezier(.2,.8,.2,1)}
       @keyframes up{from{opacity:0;transform:translateY(26px)}}
-      @keyframes l{from{opacity:0;transform:translate(40%,20%) rotate(0)}}
-      @keyframes r{from{opacity:0;transform:translate(-40%,-20%) rotate(0)}}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
     @media(max-width:960px){.apps{grid-template-columns:repeat(2,1fr)}.thumbs{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:760px){
-      .hero .wrap{grid-template-columns:1fr;min-height:0;gap:36px;padding-block:96px 28px}
-      .photos{height:min(94vw,440px);width:min(100%,420px);margin-inline:auto}
+      .hero .wrap{grid-template-columns:1fr;min-height:0;gap:36px;padding-block:96px 56px}
+      .photos{justify-self:center;width:min(100%,420px)}
+      .photos .big{border-radius:28px}
+      .photos .me{left:14px;bottom:-34px;width:136px;border-width:4px}
       .btn{padding:14px 22px}
       .panel{border-radius:28px}
-      .port .bg{height:58%;object-position:60% 30%}
-      .port::before{background:linear-gradient(0deg,#000 43%,rgb(0 0 0/.5) 56%,transparent 72%)}
-      .port .txt{padding-top:min(78vw,340px)}
-      .thumbs{gap:10px;padding-top:30px}
+      .duo{grid-template-columns:1fr;gap:6px}
+      .proj{padding:24px 16px 16px}.bar{padding-inline:8px}
+      .port .pic{order:-1}
+      .port .txt{padding:16px 10px 12px}
+      .thumbs{gap:10px}
       .lib{grid-template-columns:1fr}
     }
     @media(max-width:480px){
       .hero .cta .btn{width:100%;justify-content:center}
       .apps{gap:10px}.app{border-radius:18px}.app div:last-child{padding:13px 14px 16px}.app h3{font-size:.95rem}.app p{font-size:.82rem}
-      .thumbs a{border-radius:15px}.thumbs b{font-size:.84rem;left:11px;bottom:10px}
+      .thumbs a{border-radius:15px}.thumbs b{font-size:.84rem;padding:10px 12px 12px}
     }
   </style>
 </head>
@@ -166,26 +169,39 @@
         </div>
       </div>
       <div class="photos">
-        <img class="r1" src="/img/robot.webp" alt="Robot humanoïde du hackathon" width="560" height="640">
-        <img class="me" src="/img/julien.webp" alt="Julien Dubuc" width="680" height="800" fetchpriority="high">
-        <img class="r2" src="/img/turtlebot.webp" alt="Robot mobile TurtleBot devant SeaTech" width="640" height="640">
+        <img class="big" src="/img/quadrupede.webp" alt="Aux commandes du robot quadrupède pendant les essais" width="1100" height="1375" fetchpriority="high">
+        <img class="me" src="/img/julien.webp" alt="Julien Dubuc" width="560" height="560">
       </div>
     </div>
   </div>
 
+  <!-- Hackathon -->
   <section class="wrap">
-    <div class="panel port">
-      <img class="bg" src="/img/scene.webp" alt="" width="1600" height="900" loading="lazy">
+    <div class="panel port duo">
       <div class="txt">
-        <h2 data-en="Robots, from the lab to the Grand Palais">Des robots, du labo au Grand Palais</h2>
-        <p class="lead" data-en="Hackathon winners, robotic gripper, underwater tracking: my projects, internships, skills and CV.">Hackathon remporté, pince robotique, suivi sous-marin : mes projets, mes stages, mes compétences et mon CV.</p>
+        <h2 data-en="Winners at the Grand Palais">Vainqueurs au Grand Palais</h2>
+        <p class="lead" data-en="Three days, a humanoid, a wheeled quadruped and a drone: our team won the navigation track of the Humanoid Defense Robot Hackathon.">Trois jours, un humanoïde, un quadrupède à roues et un drone : notre équipe a remporté la piste navigation du hackathon Humanoid Defense Robot.</p>
+        <a class="btn main" href="/portfolio/fr/projets/hackathon/" data-href-en="/portfolio/projects/hackathon/"><span data-en="See the hackathon">Voir le hackathon</span> <i aria-hidden="true">→</i></a>
+      </div>
+      <img class="pic" src="/img/equipe.webp" alt="L'équipe et le chèque du hackathon au Grand Palais" width="1500" height="1125" loading="lazy">
+    </div>
+  </section>
+
+  <!-- Projets du portfolio -->
+  <section class="wrap" style="padding-top:20px">
+    <div class="panel proj">
+      <div class="bar">
+        <div>
+          <h2 data-en="My robotics projects">Mes projets de robotique</h2>
+          <p class="lead" data-en="And also my internships, my skills and my CV.">Et aussi mes stages, mes compétences et mon CV.</p>
+        </div>
         <a class="btn main" href="/portfolio/fr/" data-href-en="/portfolio/"><span data-en="Open the portfolio">Ouvrir le portfolio</span> <i aria-hidden="true">→</i></a>
       </div>
       <div class="thumbs">
-        <a href="/portfolio/fr/projets/hackathon/" data-href-en="/portfolio/projects/hackathon/"><img src="/img/robot.webp" alt="" width="560" height="640" loading="lazy" style="object-position:50% 25%"><b data-en="Humanoid robot">Robot humanoïde</b></a>
-        <a href="/portfolio/fr/projets/compliant-gripper/" data-href-en="/portfolio/projects/compliant-gripper/"><img src="/img/pince.webp" alt="" width="600" height="450" loading="lazy"><b data-en="Robotic gripper">Pince robotique</b></a>
-        <a href="/portfolio/fr/projets/bluerov-tracking/" data-href-en="/portfolio/projects/bluerov-tracking/"><img src="/img/rov.webp" alt="" width="600" height="450" loading="lazy"><b data-en="Underwater tracking">Suivi sous-marin</b></a>
-        <a href="/portfolio/fr/projets/embedded-robot/" data-href-en="/portfolio/projects/embedded-robot/"><img src="/img/embarque.webp" alt="" width="600" height="450" loading="lazy"><b data-en="Embedded robot">Robot embarqué</b></a>
+        <a href="/portfolio/fr/projets/compliant-gripper/" data-href-en="/portfolio/projects/compliant-gripper/"><div class="im"><img src="/img/pince.webp" alt="" width="640" height="400" loading="lazy"></div><b data-en="Robotic gripper">Pince robotique</b></a>
+        <a href="/portfolio/fr/projets/bluerov-tracking/" data-href-en="/portfolio/projects/bluerov-tracking/"><div class="im"><img src="/img/rov.webp" alt="" width="640" height="400" loading="lazy"></div><b data-en="Underwater tracking">Suivi sous-marin</b></a>
+        <a href="/portfolio/fr/projets/embedded-robot/" data-href-en="/portfolio/projects/embedded-robot/"><div class="im"><img src="/img/embarque.webp" alt="" width="640" height="400" loading="lazy"></div><b data-en="Embedded robot">Robot embarqué</b></a>
+        <a href="/portfolio/fr/projets/turtlebot/" data-href-en="/portfolio/projects/turtlebot/"><div class="im"><img src="/img/turtlebot.webp" alt="" width="640" height="400" loading="lazy"></div><b data-en="Autonomous navigation">Navigation autonome</b></a>
       </div>
     </div>
   </section>
