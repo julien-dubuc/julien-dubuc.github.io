@@ -22,65 +22,232 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://julien-dubuc.github.io/#website","url":"https://julien-dubuc.github.io/","name":"Julien Dubuc","inLanguage":"fr","publisher":{"@id":"https://julien-dubuc.github.io/portfolio/#person"}},{"@type":"Person","@id":"https://julien-dubuc.github.io/portfolio/#person","name":"Julien Dubuc","url":"https://julien-dubuc.github.io/portfolio/","sameAs":["https://github.com/julien-dubuc","https://www.linkedin.com/in/julien-dubuc14/"]}]}</script>
   <style>
     @font-face{font-family:Inter;src:url(/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+    :root{--o:#ff6b00;--o2:#ffb020;--mute:#a9a9b2;--line:#27272b;--card:#101012;--grad:linear-gradient(100deg,var(--o),var(--o2))}
     *{box-sizing:border-box;margin:0}
-    body{background:#000 radial-gradient(700px 480px at 85% -80px,rgb(255 107 0/.32),transparent 70%) no-repeat;color:#f5f5f7;font-family:Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
-    main{max-width:1080px;margin:auto;padding:64px 20px 48px}
-    header{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
-    header img{width:120px;height:120px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#ff6b00,#ffb020);object-fit:cover}
-    h1{font-size:clamp(2.4rem,7vw,4rem);line-height:1.05;letter-spacing:-.04em}
-    .role{margin-top:8px;font-size:1.15rem;font-weight:600;color:#ff8a1f}
-    h2{margin:56px 0 20px;font-size:1.4rem;letter-spacing:-.02em}
-    .grid{display:grid;gap:18px;grid-template-columns:repeat(2,1fr)}
-    .small{grid-template-columns:repeat(4,1fr)}
-    .card{position:relative;overflow:hidden;border:1px solid #2a2a2e;border-radius:22px;background:#111113;transition:border-color .3s,transform .3s}
-    .card:hover{border-color:#ff6b00;transform:translateY(-3px)}
-    .card>img{display:block;width:100%;height:auto;border-bottom:1px solid #2a2a2e}
-    .card div{padding:20px}
-    .card h3{font-size:1.25rem;letter-spacing:-.02em}
-    .small .card h3{font-size:1rem}
-    .card p{margin-top:6px;color:#a6a6ad;font-size:.93rem}
+    html{scroll-behavior:smooth;background:#000}
+    body{color:#f5f5f7;font-family:Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+    img{display:block;max-width:100%}
     a{color:inherit;text-decoration:none}
-    .card h3 a::after{content:"";position:absolute;inset:0;border-radius:22px}
-    a:focus-visible,.card h3 a:focus-visible::after{outline:2px solid #ff6b00;outline-offset:2px;border-radius:22px}
-    .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-    .links a{border:1px solid #2f2f34;border-radius:99px;padding:9px 18px;font-size:.9rem;font-weight:600}
-    .links a:hover{border-color:#ff6b00}
-    footer{margin-top:56px;padding-top:20px;border-top:1px solid #222226;color:#a6a6ad;font-size:.85rem}
-    @media(max-width:860px){.small{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:560px){main{padding-top:36px}.grid:not(.small){grid-template-columns:1fr}.small{gap:12px}.small .card div{padding:14px}.small .card p{font-size:.82rem}}
-    @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+    a:focus-visible,button:focus-visible{outline:2px solid var(--o);outline-offset:3px}
+    .wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+
+    /* Barre du haut */
+    .top{position:absolute;inset:0 0 auto;z-index:5}
+    .top .wrap{display:flex;align-items:center;gap:10px;padding-block:20px}
+    .top .logo{margin-right:auto;border-radius:10px}
+    .ico{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;color:#d5d5da;transition:.25s}
+    .ico:hover{background:#1b1b1e;color:#fff}
+    .ico svg{width:21px;height:21px;fill:currentColor}
+    .lang{display:flex;padding:3px;border:1px solid var(--line);border-radius:99px;background:#0b0b0c}
+    .lang button{border:0;background:none;color:var(--mute);font:600 .78rem Inter,sans-serif;padding:7px 12px;border-radius:99px;cursor:pointer}
+    .lang [aria-pressed=true]{background:#fff;color:#000}
+
+    /* Boutons */
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:99px;font-weight:650;transition:transform .25s,box-shadow .25s,background .25s}
+    .btn i{font-style:normal;transition:transform .25s}
+    .btn:hover i{transform:translateX(4px)}
+    .btn.main{background:var(--grad);color:#120700;box-shadow:0 14px 44px -14px rgb(255 107 0/.8)}
+    .btn.main:hover{transform:translateY(-2px);box-shadow:0 20px 54px -12px rgb(255 107 0/.95)}
+    .btn.ghost{border:1px solid #3a3a40;background:rgb(255 255 255/.04)}
+    .btn.ghost:hover{background:rgb(255 255 255/.12)}
+
+    /* Accueil */
+    .hero{position:relative;isolation:isolate;overflow:clip}
+    .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(620px 560px at 76% 46%,rgb(255 107 0/.42),transparent 72%),radial-gradient(500px 380px at 0 100%,rgb(255 107 0/.1),transparent 70%)}
+    .hero::after{content:"";position:absolute;inset:auto 0 0;height:120px;z-index:-1;background:linear-gradient(transparent,#000)}
+    .hero .wrap{min-height:min(100svh,900px);display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:40px;padding-block:104px 64px}
+    .pill{display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border:1px solid rgb(255 107 0/.4);border-radius:99px;background:rgb(255 107 0/.1);font-size:.86rem;font-weight:600;color:#ffc796}
+    .pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--o2);box-shadow:0 0 12px var(--o)}
+    h1{margin-top:22px;font-size:clamp(4rem,10vw,8.4rem);font-weight:800;line-height:.88;letter-spacing:-.065em}
+    h1 span{display:block;width:fit-content;padding:0 .08em .08em 0;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .role{margin-top:20px;max-width:31ch;font-size:clamp(1.15rem,1.7vw,1.45rem);line-height:1.42;color:#d2d2d8}
+    .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+    .photos{position:relative;height:min(600px,47vw)}
+    .photos img{position:absolute;object-fit:cover;border-radius:28px;box-shadow:0 40px 80px -24px #000,0 0 0 1px rgb(255 255 255/.13)}
+    .photos .me{z-index:2;left:20%;top:8%;width:57%;height:82%;box-shadow:0 40px 90px -20px #000,0 0 0 4px #000,0 0 0 6px var(--o)}
+    .photos .r1{left:-3%;top:0;width:44%;height:54%;transform:rotate(-7deg)}
+    .photos .r2{right:-2%;bottom:-3%;width:33%;height:36%;transform:rotate(6deg);z-index:3}
+
+    section{padding-top:clamp(56px,8vw,104px)}
+    h2{font-size:clamp(2rem,4.4vw,3.5rem);font-weight:750;line-height:1.04;letter-spacing:-.045em;text-wrap:balance}
+    .lead{margin-top:14px;max-width:46ch;color:#c9c9d0;font-size:1.06rem}
+    .panel{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:36px;background:var(--card)}
+
+    /* Portfolio */
+    .port .bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+    .port::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(0 0 0/.92) 8%,rgb(0 0 0/.6) 42%,rgb(0 0 0/.05) 75%),linear-gradient(0deg,rgb(0 0 0/.95) 14%,transparent 58%)}
+    .port .txt{padding:clamp(28px,5vw,60px) clamp(24px,5vw,60px) 0;max-width:620px}
+    .port .btn{margin-top:26px}
+    .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:clamp(48px,7vw,96px) clamp(20px,2.4vw,28px) clamp(20px,2.4vw,28px)}
+    .thumbs a{position:relative;overflow:hidden;border-radius:20px;aspect-ratio:4/3;box-shadow:0 0 0 1px rgb(255 255 255/.18)}
+    .thumbs img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+    .thumbs a::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgb(0 0 0/.88))}
+    .thumbs b{position:absolute;z-index:1;left:15px;right:12px;bottom:12px;font-size:.95rem;line-height:1.25;font-weight:650}
+    .thumbs a:hover{box-shadow:0 0 0 2px var(--o)}
+
+    /* Bibliothèque */
+    .lib{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:24px;padding:clamp(28px,5vw,60px);background:radial-gradient(560px 380px at 78% 70%,rgb(255 138 31/.3),transparent 72%),#120b06}
+    .lib .btn{margin-top:26px}
+    .fan{--w:clamp(82px,13.4vw,160px);position:relative;height:calc(var(--w)*2)}
+    .fan img{position:absolute;left:50%;top:12%;width:var(--w);margin-left:calc(var(--w)/-2);border-radius:4px 8px 8px 4px;transform-origin:50% 100%;transform:translate(calc(var(--n)*var(--w)*.41),calc(var(--d)*var(--w)*.02)) rotate(calc(var(--n)*4.2deg));box-shadow:0 20px 38px -12px #000,0 0 0 1px rgb(255 255 255/.1);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+
+    /* Projets à essayer */
+    .apps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px}
+    .app{overflow:hidden;border:1px solid var(--line);border-radius:24px;background:var(--card);transition:border-color .3s,transform .3s}
+    .app .im{overflow:hidden;aspect-ratio:16/10}
+    .app img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+    .app div:last-child{padding:18px 20px 22px}
+    .app h3{display:flex;justify-content:space-between;gap:8px;font-size:1.06rem;letter-spacing:-.02em}
+    .app h3 i{font-style:normal;color:var(--o)}
+    .app p{margin-top:5px;color:var(--mute);font-size:.92rem;line-height:1.5}
+    .app:hover{border-color:var(--o)}
+
+    /* Contact */
+    .end{padding-block:clamp(72px,10vw,128px);text-align:center;background:radial-gradient(620px 300px at 50% 100%,rgb(255 107 0/.34),transparent 72%)}
+    .end .lead{margin-inline:auto}
+    .end .cta{justify-content:center}
+    footer{padding:22px 20px;border-top:1px solid #1d1d20;text-align:center;color:var(--mute);font-size:.85rem}
+
+    @media(hover:hover) and (prefers-reduced-motion:no-preference){
+      .thumbs a:hover img,.app:hover img{transform:scale(1.05)}
+      .app:hover{transform:translateY(-4px)}
+      .lib:hover .fan img{transform:translate(calc(var(--n)*var(--w)*.44),calc(var(--d)*var(--w)*.02 - 7px)) rotate(calc(var(--n)*4.8deg))}
+    }
+    @media(prefers-reduced-motion:no-preference){
+      .hero .txt>*{animation:up .8s both cubic-bezier(.2,.8,.2,1);animation-delay:calc(var(--i,0)*90ms)}
+      .photos .r1{animation:l 1s .25s both cubic-bezier(.2,.8,.2,1)}
+      .photos .r2{animation:r 1s .35s both cubic-bezier(.2,.8,.2,1)}
+      @keyframes up{from{opacity:0;transform:translateY(26px)}}
+      @keyframes l{from{opacity:0;transform:translate(40%,20%) rotate(0)}}
+      @keyframes r{from{opacity:0;transform:translate(-40%,-20%) rotate(0)}}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+    @media(max-width:960px){.apps{grid-template-columns:repeat(2,1fr)}.thumbs{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:760px){
+      .hero .wrap{grid-template-columns:1fr;min-height:0;gap:36px;padding-block:96px 28px}
+      .photos{height:min(94vw,440px);width:min(100%,420px);margin-inline:auto}
+      .btn{padding:14px 22px}
+      .panel{border-radius:28px}
+      .port .bg{height:58%;object-position:60% 30%}
+      .port::before{background:linear-gradient(0deg,#000 43%,rgb(0 0 0/.5) 56%,transparent 72%)}
+      .port .txt{padding-top:min(78vw,340px)}
+      .thumbs{gap:10px;padding-top:30px}
+      .lib{grid-template-columns:1fr}
+    }
+    @media(max-width:480px){
+      .hero .cta .btn{width:100%;justify-content:center}
+      .apps{gap:10px}.app{border-radius:18px}.app div:last-child{padding:13px 14px 16px}.app h3{font-size:.95rem}.app p{font-size:.82rem}
+      .thumbs a{border-radius:15px}.thumbs b{font-size:.84rem;left:11px;bottom:10px}
+    }
   </style>
 </head>
 <body>
+<!-- Chaque texte français est écrit dans la page ; sa version anglaise est dans data-en juste à côté. -->
+<div class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Julien Dubuc"><img src="/logo.svg" alt="" width="40" height="40"></a>
+    <a class="ico" href="https://github.com/julien-dubuc" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a11 11 0 015.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg></a>
+    <a class="ico" href="https://www.linkedin.com/in/julien-dubuc14/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
+    <div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="fr" aria-pressed="true">FR</button></div>
+  </div>
+</div>
+
 <main>
-  <header>
-    <img src="/img/julien.webp" alt="Julien Dubuc" width="240" height="240">
-    <div>
-      <h1>Julien Dubuc</h1>
-      <p class="role">Élève ingénieur en mécatronique et robotique</p>
-      <nav class="links" aria-label="Profils">
-        <a href="https://github.com/julien-dubuc">GitHub</a>
-        <a href="https://www.linkedin.com/in/julien-dubuc14/">LinkedIn</a>
-        <a href="/portfolio/" hreflang="en" lang="en">Portfolio in English</a>
-      </nav>
+  <div class="hero">
+    <div class="wrap">
+      <div class="txt">
+        <p class="pill" data-en="Final-year internship from March 2027">Stage de fin d'études dès mars 2027</p>
+        <h1 style="--i:1">Julien <span>Dubuc</span></h1>
+        <p class="role" style="--i:2" data-en="Mechatronics and robotics engineering student at SeaTech, Toulon. I build systems where software meets hardware.">Élève ingénieur en mécatronique et robotique à SeaTech, Toulon. Je conçois des systèmes où logiciel et matériel travaillent ensemble.</p>
+        <div class="cta" style="--i:3">
+          <a class="btn main" href="/portfolio/fr/" data-href-en="/portfolio/"><span data-en="Explore my portfolio">Découvrir mon portfolio</span> <i aria-hidden="true">→</i></a>
+          <a class="btn ghost" href="/bibliotheque/" data-en="My library">Ma bibliothèque</a>
+        </div>
+      </div>
+      <div class="photos">
+        <img class="r1" src="/img/robot.webp" alt="Robot humanoïde du hackathon" width="560" height="640">
+        <img class="me" src="/img/julien.webp" alt="Julien Dubuc" width="680" height="800" fetchpriority="high">
+        <img class="r2" src="/img/turtlebot.webp" alt="Robot mobile TurtleBot devant SeaTech" width="640" height="640">
+      </div>
     </div>
-  </header>
-
-  <h2>Mes sites</h2>
-  <div class="grid">
-    <article class="card"><img src="/img/portfolio.webp" alt="" width="900" height="506"><div><h3><a href="/portfolio/fr/">Portfolio</a></h3><p>Projets de robotique, vision et systèmes embarqués, stages, compétences et CV.</p></div></article>
-    <article class="card"><img src="/img/bibliotheque.webp" alt="" width="900" height="506"><div><h3><a href="/bibliotheque/">Bibliothèque</a></h3><p>Les livres que j'ai lus, résumés en quelques lignes.</p></div></article>
   </div>
 
-  <h2>Projets en ligne</h2>
-  <div class="grid small">
-    <article class="card"><img src="/img/arene.webp" alt="" width="520" height="325" loading="lazy"><div><h3><a href="/robot-trading-ia/">Arène Trading IA</a></h3><p>Une IA open source face à 7 stratégies de bourse.</p></div></article>
-    <article class="card"><img src="/img/budget.webp" alt="" width="520" height="325" loading="lazy"><div><h3><a href="/budget-tracker/">Smart Budget Tracker</a></h3><p>Finances personnelles, 100 % privé.</p></div></article>
-    <article class="card"><img src="/img/deepsea.webp" alt="" width="520" height="325" loading="lazy"><div><h3><a href="/Deep-Sea-Vision/">Deep Sea Vision</a></h3><p>Un jeu dans la peau d'un robot sous-marin.</p></div></article>
-    <article class="card"><img src="/img/iero.webp" alt="" width="520" height="325" loading="lazy"><div><h3><a href="/IERO-NAVIS/">IERO NAVIS</a></h3><p>Jeu d'entreprise : un fabricant de bateaux.</p></div></article>
-  </div>
+  <section class="wrap">
+    <div class="panel port">
+      <img class="bg" src="/img/scene.webp" alt="" width="1600" height="900" loading="lazy">
+      <div class="txt">
+        <h2 data-en="Robots, from the lab to the Grand Palais">Des robots, du labo au Grand Palais</h2>
+        <p class="lead" data-en="Hackathon winners, robotic gripper, underwater tracking: my projects, internships, skills and CV.">Hackathon remporté, pince robotique, suivi sous-marin : mes projets, mes stages, mes compétences et mon CV.</p>
+        <a class="btn main" href="/portfolio/fr/" data-href-en="/portfolio/"><span data-en="Open the portfolio">Ouvrir le portfolio</span> <i aria-hidden="true">→</i></a>
+      </div>
+      <div class="thumbs">
+        <a href="/portfolio/fr/projets/hackathon/" data-href-en="/portfolio/projects/hackathon/"><img src="/img/robot.webp" alt="" width="560" height="640" loading="lazy" style="object-position:50% 25%"><b data-en="Humanoid robot">Robot humanoïde</b></a>
+        <a href="/portfolio/fr/projets/compliant-gripper/" data-href-en="/portfolio/projects/compliant-gripper/"><img src="/img/pince.webp" alt="" width="600" height="450" loading="lazy"><b data-en="Robotic gripper">Pince robotique</b></a>
+        <a href="/portfolio/fr/projets/bluerov-tracking/" data-href-en="/portfolio/projects/bluerov-tracking/"><img src="/img/rov.webp" alt="" width="600" height="450" loading="lazy"><b data-en="Underwater tracking">Suivi sous-marin</b></a>
+        <a href="/portfolio/fr/projets/embedded-robot/" data-href-en="/portfolio/projects/embedded-robot/"><img src="/img/embarque.webp" alt="" width="600" height="450" loading="lazy"><b data-en="Embedded robot">Robot embarqué</b></a>
+      </div>
+    </div>
+  </section>
 
-  <footer>© Julien Dubuc · Toulon, France</footer>
+  <section class="wrap" style="padding-top:20px">
+    <div class="panel lib">
+      <div>
+        <h2 data-en="What if your next read was here?">Et si votre prochaine lecture était ici ?</h2>
+        <p class="lead" data-en="All the books I have read, summarized in a few lines.">Tous les livres que j'ai lus, résumés en quelques lignes.</p>
+        <a class="btn main" href="/bibliotheque/"><span data-en="Find a book">Trouver un livre</span> <i aria-hidden="true">→</i></a>
+      </div>
+      <div class="fan" aria-hidden="true">
+        <img src="/img/livres/sapiens.webp" alt="" loading="lazy" style="--n:-3;--d:9;z-index:1">
+        <img src="/img/livres/deep-work.webp" alt="" loading="lazy" style="--n:-2;--d:4;z-index:2">
+        <img src="/img/livres/1984.webp" alt="" loading="lazy" style="--n:-1;--d:1;z-index:3">
+        <img src="/img/livres/asimov.webp" alt="" loading="lazy" style="--n:0;--d:0;z-index:4">
+        <img src="/img/livres/verne.webp" alt="" loading="lazy" style="--n:1;--d:1;z-index:3">
+        <img src="/img/livres/atomic-habits.webp" alt="" loading="lazy" style="--n:2;--d:4;z-index:2">
+        <img src="/img/livres/alchimiste.webp" alt="" loading="lazy" style="--n:3;--d:9;z-index:1">
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2 data-en="Try them now">À essayer tout de suite</h2>
+    <div class="apps">
+      <a class="app" href="/robot-trading-ia/"><div class="im"><img src="/img/arene.webp" alt="" width="760" height="475" loading="lazy"></div><div><h3>Arène Trading IA <i aria-hidden="true">↗</i></h3><p data-en="Can an AI beat a monkey on the stock market?">Une IA peut-elle battre un singe en bourse ?</p></div></a>
+      <a class="app" href="/budget-tracker/"><div class="im"><img src="/img/budget.webp" alt="" width="760" height="475" loading="lazy"></div><div><h3>Budget Tracker <i aria-hidden="true">↗</i></h3><p data-en="What you really have left to spend.">Ce qu'il vous reste vraiment à dépenser.</p></div></a>
+      <a class="app" href="/Deep-Sea-Vision/"><div class="im"><img src="/img/deepsea.webp" alt="" width="760" height="475" loading="lazy"></div><div><h3>Deep Sea Vision <i aria-hidden="true">↗</i></h3><p data-en="You are the AI of an underwater robot.">Vous êtes l'IA d'un robot sous-marin.</p></div></a>
+      <a class="app" href="/IERO-NAVIS/"><div class="im"><img src="/img/iero.webp" alt="" width="760" height="475" loading="lazy"></div><div><h3>IERO NAVIS <i aria-hidden="true">↗</i></h3><p data-en="One week to run a boat company.">Une semaine à la tête d'un fabricant de bateaux.</p></div></a>
+    </div>
+  </section>
+
+  <section class="end" style="margin-top:clamp(56px,8vw,104px)">
+    <div class="wrap">
+      <h2 data-en="Have a project? Let's talk.">Un projet ? Parlons-en.</h2>
+      <p class="lead" data-en="I am looking for a final-year internship from March 2027, in France or abroad.">Je cherche un stage de fin d'études dès mars 2027, en France ou à l'étranger.</p>
+      <div class="cta">
+        <a class="btn main" href="/portfolio/fr/#contact" data-href-en="/portfolio/#contact"><span data-en="Contact me">Me contacter</span> <i aria-hidden="true">→</i></a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/julien-dubuc14/">LinkedIn</a>
+      </div>
+    </div>
+  </section>
 </main>
+<footer>© Julien Dubuc · Toulon, France</footer>
+
+<script>
+  // Bascule FR / EN : le français est dans la page, l'anglais dans data-en et data-href-en
+  (() => {
+    const T = [...document.querySelectorAll("[data-en]")].map((e) => [e, e.textContent, e.dataset.en]);
+    const H = [...document.querySelectorAll("[data-href-en]")].map((e) => [e, e.getAttribute("href"), e.dataset.hrefEn]);
+    const B = document.querySelectorAll(".lang button");
+    const set = (l) => {
+      const k = l === "en" ? 2 : 1;
+      document.documentElement.lang = l;
+      T.forEach((t) => (t[0].textContent = t[k]));
+      H.forEach((h) => h[0].setAttribute("href", h[k]));
+      B.forEach((b) => b.setAttribute("aria-pressed", b.dataset.l === l));
+    };
+    B.forEach((b) => b.addEventListener("click", () => { set(b.dataset.l); try { localStorage.lang = b.dataset.l; } catch {} }));
+    try { if (localStorage.lang === "en") set("en"); } catch {}
+  })();
+</script>
 </body>
 </html>
