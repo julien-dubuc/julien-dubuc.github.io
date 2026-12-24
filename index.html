@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Julien Dubuc | Portfolio, bibliothèque et projets</title>
+  <title data-en="Julien Dubuc | Portfolio, library and projects">Julien Dubuc | Portfolio, bibliothèque et projets</title>
   <meta name="description" content="Tous les sites de Julien Dubuc, élève ingénieur en mécatronique et robotique à SeaTech (Toulon) : portfolio, bibliothèque de livres résumés et projets personnels.">
   <meta name="author" content="Julien Dubuc">
   <meta name="google-site-verification" content="ncrTXSX7QvjPYqrZ-yYpqvVKqu3aID3DUhtQB8GTNF0">
@@ -24,7 +24,7 @@
     @font-face{font-family:Inter;src:url(/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
     :root{--o:#ff6b00;--o2:#ffb020;--mute:#a9a9b2;--line:#27272b;--card:#101012;--grad:linear-gradient(100deg,var(--o),var(--o2))}
     *{box-sizing:border-box;margin:0}
-    html{scroll-behavior:smooth;background:#000}
+    html{scroll-behavior:smooth;background:#000;color-scheme:dark}
     body{color:#f5f5f7;font-family:Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
     img{display:block;max-width:100%;height:auto}
     a{color:inherit;text-decoration:none}
@@ -39,7 +39,7 @@
     .ico:hover{background:#1b1b1e;color:#fff}
     .ico svg{width:21px;height:21px;fill:currentColor}
     .lang{display:flex;padding:3px;border:1px solid var(--line);border-radius:99px;background:#0b0b0c}
-    .lang button{border:0;background:none;color:var(--mute);font:600 .78rem Inter,sans-serif;padding:7px 12px;border-radius:99px;cursor:pointer}
+    .lang button{border:0;background:none;color:var(--mute);font:600 .78rem Inter,sans-serif;padding:11px 13px;border-radius:99px;cursor:pointer}
     .lang [aria-pressed=true]{background:#fff;color:#000}
 
     /* Boutons */
@@ -48,20 +48,32 @@
     .btn:hover i{transform:translateX(4px)}
     .btn.main{background:var(--grad);color:#120700;box-shadow:0 14px 44px -14px rgb(255 107 0/.8)}
     .btn.main:hover{transform:translateY(-2px);box-shadow:0 20px 54px -12px rgb(255 107 0/.95)}
+    .btn.light{background:#f5f5f7;color:#0b0b0c}
+    .btn.light:hover{background:#fff}
     .btn.ghost{border:1px solid #3a3a40;background:rgb(255 255 255/.04)}
     .btn.ghost:hover{background:rgb(255 255 255/.12)}
+
+    .stretch .btn::before{content:"";position:absolute;inset:0;z-index:9}
+    .stretch .btn:hover{transform:none}
 
     /* Accueil */
     .hero{position:relative;isolation:isolate;overflow:clip}
     .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(620px 560px at 76% 46%,rgb(255 107 0/.42),transparent 72%),radial-gradient(500px 380px at 0 100%,rgb(255 107 0/.1),transparent 70%)}
     .hero::after{content:"";position:absolute;inset:auto 0 0;height:120px;z-index:-1;background:linear-gradient(transparent,#000)}
-    .hero .wrap{min-height:min(100svh,900px);display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:40px;padding-block:104px 64px}
+    .hero .wrap{min-height:min(93svh,850px);display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:40px;padding-block:96px 48px}
     .pill{display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border:1px solid rgb(255 107 0/.4);border-radius:99px;background:rgb(255 107 0/.1);font-size:.86rem;font-weight:600;color:#ffc796}
     .pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--o2);box-shadow:0 0 12px var(--o)}
-    h1{margin-top:22px;font-size:clamp(4rem,10vw,8.4rem);font-weight:800;line-height:.88;letter-spacing:-.065em}
+    h1{margin-top:22px;font-size:clamp(4rem,min(10vw,15svh),8.4rem);font-weight:800;line-height:.88;letter-spacing:-.065em}
     h1 span{display:block;width:fit-content;padding:0 .08em .08em 0;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
     .role{margin-top:20px;max-width:31ch;font-size:clamp(1.15rem,1.7vw,1.45rem);line-height:1.42;color:#d2d2d8}
     .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+    /* Carte « vainqueurs » sous les boutons */
+    .win{display:inline-flex;align-items:center;gap:14px;margin-top:26px;padding:8px 20px 8px 8px;border:1px solid rgb(168 110 255/.38);border-radius:20px;background:linear-gradient(100deg,rgb(124 58 237/.26),rgb(124 58 237/.08));transition:background .25s,border-color .25s}
+    .win:hover{border-color:rgb(190 145 255/.8);background:rgb(124 58 237/.34)}
+    .win img{width:58px;height:58px;border-radius:13px;object-fit:cover}
+    .win b{display:block;font-size:.98rem;font-weight:650;line-height:1.3}
+    .win small{font-size:.86rem;color:#cbbbe8}
+    .win i{margin-left:auto;font-style:normal;color:var(--o2)}
     /* Grande photo + portrait rond */
     .photos{position:relative;justify-self:end;width:min(100%,500px,40px + 58svh)}
     .photos .big{width:100%;object-position:50% 40%;aspect-ratio:4/5;object-fit:cover;border-radius:36px;box-shadow:0 50px 90px -30px #000,0 0 0 1px rgb(255 255 255/.14)}
@@ -72,26 +84,35 @@
     .lead{margin-top:14px;max-width:46ch;color:#c9c9d0;font-size:1.06rem}
     .panel{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:36px;background:var(--card)}
 
-    /* Hackathon et projets */
-    .port{padding:clamp(14px,1.8vw,22px)}
-    .duo{display:grid;grid-template-columns:1fr 1.3fr;align-items:center;gap:clamp(20px,3vw,44px)}
-    .port .txt{padding:20px 0 20px clamp(10px,2.8vw,40px)}
-    .port .btn{margin-top:28px}
-    .port .pic{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px}
+    /* Hackathon : la photo se fond dans le bloc, plus large que les autres */
+    .hack{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;width:min(1400px,100% - 40px);min-height:clamp(540px,49vw,680px);margin-inline:auto;padding:0;border-radius:40px;background:radial-gradient(520px 420px at 0 100%,rgb(255 107 0/.22),transparent 72%),#0e0719;box-shadow:0 0 0 1px rgb(168 110 255/.34),0 30px 150px -40px rgb(124 58 237/.75)}
+    .hack .pic{position:absolute;inset:0 0 0 auto;z-index:-1;width:75%;height:100%;object-fit:cover;object-position:50% 60%;-webkit-mask-image:linear-gradient(90deg,transparent,rgb(0 0 0/.08) 12%,rgb(0 0 0/.45) 28%,#000 50%);mask-image:linear-gradient(90deg,transparent,rgb(0 0 0/.08) 12%,rgb(0 0 0/.45) 28%,#000 50%)}
+    .hack .txt{width:min(44%,560px);padding:40px 0 40px clamp(28px,4.6vw,68px)}
+    .hack .pill{border-color:rgb(190 145 255/.45);background:rgb(124 58 237/.26);color:#e2d2ff}
+    .hack h2{margin-top:20px;font-size:clamp(2.7rem,5.3vw,4.7rem);font-weight:800;line-height:.96;letter-spacing:-.055em}
+    .hack h2 span{display:block}
+    .hack h2 span:first-child{width:fit-content;padding:0 .08em .06em 0;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hack .lead{color:#ddd3ee}
+    .hack .btn{margin-top:28px}
+    .logos{display:flex;align-items:center;gap:clamp(12px,1.8vw,24px);width:fit-content;max-width:100%;margin-top:30px;padding:12px 20px;border-radius:18px;background:#fff}
+    .logos img{flex:0 1 auto;min-width:0}
+
+    /* Projets */
     .proj{padding:clamp(24px,3.4vw,42px)}
     .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px}
-    .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(22px,2.6vw,34px)}
-    .thumbs a{overflow:hidden;border-radius:18px;background:#1a1a1d;transition:background .25s}
-    .thumbs .im{overflow:hidden;aspect-ratio:16/10}
+    .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:clamp(22px,2.6vw,34px)}
+    .thumbs a{overflow:hidden;border-radius:22px;background:#1a1a1d;box-shadow:0 0 0 1px rgb(255 255 255/.07);transition:background .25s,box-shadow .25s}
+    .thumbs .im{overflow:hidden;aspect-ratio:1}
     .thumbs img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-    .thumbs b{display:block;padding:13px 16px 15px;font-size:.96rem;line-height:1.25;font-weight:650}
-    .thumbs a:hover{background:#2a2a2e}
-    .thumbs a:hover b{color:var(--o2)}
+    .thumbs b{display:flex;justify-content:space-between;gap:8px;padding:16px 18px 0;font-size:1.04rem;line-height:1.25;font-weight:650;letter-spacing:-.015em}
+    .thumbs i{font-style:normal;color:var(--o)}
+    .thumbs p{padding:5px 18px 20px;color:#b4b4bd;font-size:.92rem;line-height:1.45}
+    .thumbs a:hover{background:#242428;box-shadow:0 0 0 1.5px var(--o)}
 
     /* Bibliothèque */
     .lib{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:24px;padding:clamp(28px,5vw,60px);background:radial-gradient(560px 380px at 78% 70%,rgb(255 138 31/.3),transparent 72%),#120b06}
     .lib .btn{margin-top:26px}
-    .fan{--w:clamp(82px,13.4vw,160px);position:relative;height:calc(var(--w)*2)}
+    .fan{--w:clamp(82px,12.4vw,160px);position:relative;height:calc(var(--w)*2)}
     .fan img{position:absolute;left:50%;top:12%;width:var(--w);margin-left:calc(var(--w)/-2);border-radius:4px 8px 8px 4px;transform-origin:50% 100%;transform:translate(calc(var(--n)*var(--w)*.41),calc(var(--d)*var(--w)*.02)) rotate(calc(var(--n)*4.2deg));box-shadow:0 20px 38px -12px #000,0 0 0 1px rgb(255 255 255/.1);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 
     /* Projets à essayer */
@@ -106,7 +127,7 @@
     .app:hover{border-color:var(--o)}
 
     /* Contact */
-    .end{padding-block:clamp(72px,10vw,128px);text-align:center;background:radial-gradient(620px 300px at 50% 100%,rgb(255 107 0/.34),transparent 72%)}
+    .end{padding-block:clamp(60px,7vw,92px) clamp(64px,7.5vw,100px);text-align:center;background:radial-gradient(620px 300px at 50% 100%,rgb(255 107 0/.34),transparent 72%)}
     .end .lead{margin-inline:auto}
     .end .cta{justify-content:center}
     footer{padding:22px 20px;border-top:1px solid #1d1d20;text-align:center;color:var(--mute);font-size:.85rem}
@@ -123,7 +144,13 @@
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
-    @media(max-width:960px){.apps{grid-template-columns:repeat(2,1fr)}.thumbs{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:960px){.apps{grid-template-columns:repeat(2,1fr)}.thumbs{gap:12px}.thumbs b{padding:13px 14px 0;font-size:.95rem}.thumbs p{padding:5px 14px 16px;font-size:.86rem}}
+    @media(max-width:860px){
+      .hack{display:block;min-height:0}
+      .hack .pic{position:static;width:100%;height:auto;aspect-ratio:4/3;object-position:62% 50%;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+      .hack .txt{width:auto;padding:0 clamp(20px,5vw,44px) clamp(26px,5vw,44px)}
+      .logos{padding:12px 16px}
+    }
     @media(max-width:760px){
       .hero .wrap{grid-template-columns:1fr;min-height:0;gap:36px;padding-block:96px 56px}
       .photos{justify-self:center;width:min(100%,420px)}
@@ -131,17 +158,15 @@
       .photos .me{left:14px;bottom:-34px;width:136px;border-width:4px}
       .btn{padding:14px 22px}
       .panel{border-radius:28px}
-      .duo{grid-template-columns:1fr;gap:6px}
+      .hack{border-radius:28px}.hack .pic{aspect-ratio:1.04}
       .proj{padding:24px 16px 16px}.bar{padding-inline:8px}
-      .port .pic{order:-1}
-      .port .txt{padding:16px 10px 12px}
-      .thumbs{gap:10px}
-      .lib{grid-template-columns:1fr}
+      .thumbs{grid-template-columns:repeat(2,1fr);gap:10px}
+      .lib{grid-template-columns:1fr}.fan{--w:clamp(56px,19.5vw,130px)}
     }
     @media(max-width:480px){
-      .hero .cta .btn{width:100%;justify-content:center}
+      .hero .cta .btn,.win{width:100%;justify-content:center}
       .apps{gap:10px}.app{border-radius:18px}.app div:last-child{padding:13px 14px 16px}.app h3{font-size:.95rem}.app p{font-size:.82rem}
-      .thumbs a{border-radius:15px}.thumbs b{font-size:.84rem;padding:10px 12px 12px}
+      .thumbs a{border-radius:16px}.thumbs b{font-size:.9rem;padding:11px 12px 0}.thumbs p{font-size:.8rem;padding:4px 12px 14px}.thumbs i{display:none}
     }
   </style>
 </head>
@@ -167,6 +192,7 @@
           <a class="btn main" href="/portfolio/fr/" data-href-en="/portfolio/"><span data-en="Explore my portfolio">Découvrir mon portfolio</span> <i aria-hidden="true">→</i></a>
           <a class="btn ghost" href="/bibliotheque/" data-en="My library">Ma bibliothèque</a>
         </div>
+        <a class="win" style="--i:4" href="/portfolio/fr/projets/hackathon/" data-href-en="/portfolio/projects/hackathon/"><img src="/img/hackathon-mini.webp" alt="" width="58" height="58"><span><b data-en="Winners of the Adopt AI 2026 hackathon">Vainqueurs du hackathon Adopt AI 2026</b><small>Grand Palais, Paris</small></span><i aria-hidden="true">→</i></a>
       </div>
       <div class="photos">
         <img class="big" src="/img/quadrupede.webp" alt="Aux commandes du robot quadrupède pendant les essais" width="1100" height="1375" fetchpriority="high">
@@ -176,19 +202,23 @@
   </div>
 
   <!-- Hackathon -->
-  <section class="wrap">
-    <div class="panel port duo">
-      <div class="txt">
-        <h2 data-en="Winners at the Grand Palais">Vainqueurs au Grand Palais</h2>
-        <p class="lead" data-en="Three days, a humanoid, a wheeled quadruped and a drone: our team won the navigation track of the Humanoid Defense Robot Hackathon.">Trois jours, un humanoïde, un quadrupède à roues et un drone : notre équipe a remporté la piste navigation du hackathon Humanoid Defense Robot.</p>
-        <a class="btn main" href="/portfolio/fr/projets/hackathon/" data-href-en="/portfolio/projects/hackathon/"><span data-en="See the hackathon">Voir le hackathon</span> <i aria-hidden="true">→</i></a>
+  <section class="hack stretch">
+    <img class="pic" src="/img/hackathon.webp" srcset="/img/hackathon-900.webp 900w, /img/hackathon.webp 1600w" sizes="(max-width:860px) calc(100vw - 40px), min(1050px,73vw)" alt="L'équipe et le chèque du hackathon, sous la verrière du Grand Palais" width="1600" height="1200" loading="lazy">
+    <div class="txt">
+      <p class="pill">Hackathon Adopt AI 2026</p>
+      <h2><span data-en="Winners">Vainqueurs</span> <span data-en="at the Grand Palais">au Grand Palais</span></h2>
+      <p class="lead" data-en="Three days, a humanoid, a wheeled quadruped and a drone: our team won the navigation track of the Humanoid Defense Robot Hackathon.">Trois jours, un humanoïde, un quadrupède à roues et un drone : notre équipe a remporté la piste navigation du hackathon Humanoid Defense Robot.</p>
+      <a class="btn main" href="/portfolio/fr/projets/hackathon/" data-href-en="/portfolio/projects/hackathon/"><span data-en="See the hackathon">Voir le hackathon</span> <i aria-hidden="true">→</i></a>
+      <div class="logos">
+        <img src="/img/logo-seatech.webp" alt="SeaTech Toulon" width="135" height="30" loading="lazy">
+        <img src="/img/logo-univ-toulon.webp" alt="Université de Toulon" width="127" height="30" loading="lazy">
+        <img src="/img/logo-robot-club.webp" alt="Robot Club Toulon" width="36" height="46" loading="lazy">
       </div>
-      <img class="pic" src="/img/equipe.webp" alt="L'équipe et le chèque du hackathon au Grand Palais" width="1500" height="1125" loading="lazy">
     </div>
   </section>
 
   <!-- Projets du portfolio -->
-  <section class="wrap" style="padding-top:20px">
+  <section class="wrap" style="padding-top:clamp(20px,3vw,40px)">
     <div class="panel proj">
       <div class="bar">
         <div>
@@ -198,20 +228,20 @@
         <a class="btn main" href="/portfolio/fr/" data-href-en="/portfolio/"><span data-en="Open the portfolio">Ouvrir le portfolio</span> <i aria-hidden="true">→</i></a>
       </div>
       <div class="thumbs">
-        <a href="/portfolio/fr/projets/compliant-gripper/" data-href-en="/portfolio/projects/compliant-gripper/"><div class="im"><img src="/img/pince.webp" alt="" width="640" height="400" loading="lazy"></div><b data-en="Robotic gripper">Pince robotique</b></a>
-        <a href="/portfolio/fr/projets/bluerov-tracking/" data-href-en="/portfolio/projects/bluerov-tracking/"><div class="im"><img src="/img/rov.webp" alt="" width="640" height="400" loading="lazy"></div><b data-en="Underwater tracking">Suivi sous-marin</b></a>
-        <a href="/portfolio/fr/projets/embedded-robot/" data-href-en="/portfolio/projects/embedded-robot/"><div class="im"><img src="/img/embarque.webp" alt="" width="640" height="400" loading="lazy"></div><b data-en="Embedded robot">Robot embarqué</b></a>
-        <a href="/portfolio/fr/projets/turtlebot/" data-href-en="/portfolio/projects/turtlebot/"><div class="im"><img src="/img/turtlebot.webp" alt="" width="640" height="400" loading="lazy"></div><b data-en="Autonomous navigation">Navigation autonome</b></a>
+        <a href="/portfolio/fr/projets/compliant-gripper/" data-href-en="/portfolio/projects/compliant-gripper/"><div class="im"><img src="/img/pince.webp" alt="" width="530" height="530" loading="lazy"></div><b><span data-en="Robotic gripper">Pince robotique</span> <i aria-hidden="true">→</i></b><p data-en="Holds an object without using any power.">Elle tient un objet sans consommer de courant.</p></a>
+        <a href="/portfolio/fr/projets/bluerov-tracking/" data-href-en="/portfolio/projects/bluerov-tracking/"><div class="im"><img src="/img/rov.webp" alt="" width="591" height="591" loading="lazy"></div><b><span data-en="Underwater tracking">Suivi sous-marin</span> <i aria-hidden="true">→</i></b><p data-en="Two cameras and an AI locate the robot in 3D.">Deux caméras et une IA situent le robot en 3D.</p></a>
+        <a href="/portfolio/fr/projets/embedded-robot/" data-href-en="/portfolio/projects/embedded-robot/"><div class="im"><img src="/img/embarque.webp" alt="" width="640" height="640" loading="lazy"></div><b><span data-en="Embedded robot">Robot embarqué</span> <i aria-hidden="true">→</i></b><p data-en="Five sensors to weave between the bricks.">Cinq capteurs pour se faufiler entre les briques.</p></a>
+        <a href="/portfolio/fr/projets/turtlebot/" data-href-en="/portfolio/projects/turtlebot/"><div class="im"><img src="/img/turtlebot.webp" alt="" width="640" height="640" loading="lazy"></div><b><span data-en="Autonomous navigation">Navigation autonome</span> <i aria-hidden="true">→</i></b><p data-en="A robot that picks its own path.">Un robot qui choisit son chemin tout seul.</p></a>
       </div>
     </div>
   </section>
 
   <section class="wrap" style="padding-top:20px">
-    <div class="panel lib">
+    <div class="panel lib stretch">
       <div>
         <h2 data-en="What if your next read was here?">Et si votre prochaine lecture était ici ?</h2>
         <p class="lead" data-en="All the books I have read, summarized in a few lines.">Tous les livres que j'ai lus, résumés en quelques lignes.</p>
-        <a class="btn main" href="/bibliotheque/"><span data-en="Find a book">Trouver un livre</span> <i aria-hidden="true">→</i></a>
+        <a class="btn light" href="/bibliotheque/"><span data-en="Find a book">Trouver un livre</span> <i aria-hidden="true">→</i></a>
       </div>
       <div class="fan" aria-hidden="true">
         <img src="/img/livres/sapiens.webp" alt="" loading="lazy" style="--n:-3;--d:9;z-index:1">
@@ -228,14 +258,14 @@
   <section class="wrap">
     <h2 data-en="Try them now">À essayer tout de suite</h2>
     <div class="apps">
-      <a class="app" href="/robot-trading-ia/"><div class="im"><img src="/img/arene.webp" alt="" width="760" height="475" loading="lazy"></div><div><h3>Arène Trading IA <i aria-hidden="true">↗</i></h3><p data-en="Can an AI beat a monkey on the stock market?">Une IA peut-elle battre un singe en bourse ?</p></div></a>
-      <a class="app" href="/budget-tracker/"><div class="im"><img src="/img/budget.webp" alt="" width="760" height="475" loading="lazy"></div><div><h3>Budget Tracker <i aria-hidden="true">↗</i></h3><p data-en="What you really have left to spend.">Ce qu'il vous reste vraiment à dépenser.</p></div></a>
-      <a class="app" href="/Deep-Sea-Vision/"><div class="im"><img src="/img/deepsea.webp" alt="" width="760" height="475" loading="lazy"></div><div><h3>Deep Sea Vision <i aria-hidden="true">↗</i></h3><p data-en="You are the AI of an underwater robot.">Vous êtes l'IA d'un robot sous-marin.</p></div></a>
-      <a class="app" href="/IERO-NAVIS/"><div class="im"><img src="/img/iero.webp" alt="" width="760" height="475" loading="lazy"></div><div><h3>IERO NAVIS <i aria-hidden="true">↗</i></h3><p data-en="One week to run a boat company.">Une semaine à la tête d'un fabricant de bateaux.</p></div></a>
+      <a class="app" href="/robot-trading-ia/"><div class="im"><img src="/img/arene.webp" alt="" width="800" height="500" loading="lazy"></div><div><h3>Arène Trading IA <i aria-hidden="true">↗</i></h3><p data-en="Can an AI beat a monkey on the stock market?">Une IA peut-elle battre un singe en bourse ?</p></div></a>
+      <a class="app" href="/budget-tracker/"><div class="im"><img src="/img/budget.webp" alt="" width="650" height="406" loading="lazy"></div><div><h3>Budget Tracker <i aria-hidden="true">↗</i></h3><p data-en="What you really have left to spend.">Ce qu'il vous reste vraiment à dépenser.</p></div></a>
+      <a class="app" href="/Deep-Sea-Vision/"><div class="im"><img src="/img/deepsea.webp" alt="" width="800" height="500" loading="lazy"></div><div><h3>Deep Sea Vision <i aria-hidden="true">↗</i></h3><p data-en="You are the AI of an underwater robot.">Vous êtes l'IA d'un robot sous-marin.</p></div></a>
+      <a class="app" href="/IERO-NAVIS/"><div class="im"><img src="/img/iero.webp" alt="" width="800" height="500" loading="lazy"></div><div><h3>IERO NAVIS <i aria-hidden="true">↗</i></h3><p data-en="One week to run a boat company.">Une semaine à la tête d'un fabricant de bateaux.</p></div></a>
     </div>
   </section>
 
-  <section class="end" style="margin-top:clamp(56px,8vw,104px)">
+  <section class="end">
     <div class="wrap">
       <h2 data-en="Have a project? Let's talk.">Un projet ? Parlons-en.</h2>
       <p class="lead" data-en="I am looking for a final-year internship from March 2027, in France or abroad.">Je cherche un stage de fin d'études dès mars 2027, en France ou à l'étranger.</p>

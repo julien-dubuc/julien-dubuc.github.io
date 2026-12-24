@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="Page not found | Julien Dubuc">Page introuvable | Julien Dubuc</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" as="font" type="font/woff2" href="/inter.woff2" crossorigin>
+  <style>
+    /* Même base que index.html */
+    @font-face{font-family:Inter;src:url(/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+    :root{--o:#ff6b00;--o2:#ffb020;--mute:#a9a9b2;--line:#27272b;--card:#101012;--grad:linear-gradient(100deg,var(--o),var(--o2))}
+    *{box-sizing:border-box;margin:0}
+    html{scroll-behavior:smooth;background:#000;color-scheme:dark}
+    body{color:#f5f5f7;font-family:Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+    img{display:block;max-width:100%;height:auto}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible,button:focus-visible{outline:2px solid var(--o);outline-offset:3px}
+    .wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+
+    /* Barre du haut */
+    .top{position:absolute;inset:0 0 auto;z-index:5}
+    .top .wrap{display:flex;align-items:center;gap:10px;padding-block:20px}
+    .top .logo{margin-right:auto;border-radius:10px}
+    .ico{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;color:#d5d5da;transition:.25s}
+    .ico:hover{background:#1b1b1e;color:#fff}
+    .ico svg{width:21px;height:21px;fill:currentColor}
+    .lang{display:flex;padding:3px;border:1px solid var(--line);border-radius:99px;background:#0b0b0c}
+    .lang button{border:0;background:none;color:var(--mute);font:600 .78rem Inter,sans-serif;padding:11px 13px;border-radius:99px;cursor:pointer}
+    .lang [aria-pressed=true]{background:#fff;color:#000}
+
+    /* Boutons */
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:99px;font-weight:650;transition:transform .25s,box-shadow .25s,background .25s}
+    .btn i{font-style:normal;transition:transform .25s}
+    .btn:hover i{transform:translateX(4px)}
+    .btn.main{background:var(--grad);color:#120700;box-shadow:0 14px 44px -14px rgb(255 107 0/.8)}
+    .btn.main:hover{transform:translateY(-2px);box-shadow:0 20px 54px -12px rgb(255 107 0/.95)}
+    .btn.light{background:#f5f5f7;color:#0b0b0c}
+    .btn.light:hover{background:#fff}
+    .btn.ghost{border:1px solid #3a3a40;background:rgb(255 255 255/.04)}
+    .btn.ghost:hover{background:rgb(255 255 255/.12)}
+
+    /* Page d'erreur */
+    main{overflow:clip;padding-block:clamp(104px,13vh,150px) clamp(48px,7vw,88px);background:radial-gradient(640px 420px at 50% 200px,rgb(255 107 0/.36),transparent 72%)}
+    .err{text-align:center}
+    .num{display:flex;align-items:center;justify-content:center;gap:clamp(6px,1.2vw,16px);font-size:clamp(7rem,23vw,15rem);font-weight:800;line-height:.8;letter-spacing:-.06em}
+    .num span{padding:0 .06em .04em 0;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .num img{width:.84em;height:.84em;border-radius:50%;object-fit:cover;object-position:50% 78%;border:.03em solid #000;box-shadow:0 0 0 .018em var(--o),0 24px 70px -10px rgb(255 107 0/.6)}
+    h1{margin-top:clamp(26px,4vw,40px);font-size:clamp(2rem,4.8vw,3.6rem);font-weight:750;line-height:1.05;letter-spacing:-.045em;text-wrap:balance}
+    .lead{max-width:44ch;margin:14px auto 0;color:#c9c9d0;font-size:1.06rem;text-wrap:balance}
+    .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+    .liens{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:clamp(40px,5vw,64px);text-align:left}
+    .liens a{display:flex;align-items:center;gap:16px;padding:12px;border:1px solid var(--line);border-radius:22px;background:var(--card);transition:border-color .25s,background .25s}
+    .liens a:hover{border-color:var(--o);background:#19191c}
+    .liens img{flex:none;width:76px;height:76px;border-radius:13px;object-fit:cover}
+    .liens b{display:block;font-size:1.04rem;font-weight:650;letter-spacing:-.015em}
+    .liens p{margin-top:2px;color:var(--mute);font-size:.9rem;line-height:1.4}
+    footer{padding:22px 20px;border-top:1px solid #1d1d20;text-align:center;color:var(--mute);font-size:.85rem}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+    @media(max-width:960px){.liens{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:620px){.liens{grid-template-columns:1fr;gap:10px}.liens img{width:64px;height:64px}}
+    @media(max-width:480px){.cta .btn{width:100%;justify-content:center}}
+  </style>
+</head>
+<body>
+<!-- Page d'erreur. Le français est écrit dans la page ; la version anglaise est dans data-en juste à côté. -->
+<div class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Julien Dubuc"><img src="/logo.svg" alt="" width="40" height="40"></a>
+    <a class="ico" href="https://github.com/julien-dubuc" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a11 11 0 015.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg></a>
+    <a class="ico" href="https://www.linkedin.com/in/julien-dubuc14/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
+    <div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="fr" aria-pressed="true">FR</button></div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap err">
+    <div class="num" role="img" aria-label="404"><span aria-hidden="true">4</span><img src="/img/turtlebot.webp" alt="" width="640" height="640"><span aria-hidden="true">4</span></div>
+    <h1 data-en="This page took a wrong turn.">Cette page s'est perdue en route.</h1>
+    <p class="lead" data-en="It happens, even to autonomous robots. Here is how to get back on track.">Ça arrive, même aux robots autonomes. Voici de quoi retrouver votre chemin.</p>
+    <div class="cta">
+      <a class="btn main" href="/portfolio/fr/" data-href-en="/portfolio/"><span data-en="Explore my portfolio">Découvrir mon portfolio</span> <i aria-hidden="true">→</i></a>
+      <a class="btn ghost" href="/" data-en="Back to home">Retour à l'accueil</a>
+    </div>
+    <div class="liens">
+      <a href="/portfolio/fr/projets/hackathon/" data-href-en="/portfolio/projects/hackathon/"><img src="/img/hackathon-mini.webp" alt="" width="76" height="76"><div><b>Hackathon</b><p data-en="Winners at the Grand Palais">Vainqueurs au Grand Palais</p></div></a>
+      <a href="/bibliotheque/"><img src="/img/livres/asimov.webp" alt="" width="76" height="76"><div><b data-en="My library">Ma bibliothèque</b><p data-en="Find your next read">Trouver votre prochaine lecture</p></div></a>
+      <a href="/robot-trading-ia/"><img src="/img/arene.webp" alt="" width="76" height="76"><div><b>Arène Trading IA</b><p data-en="Can an AI beat a monkey?">Une IA peut-elle battre un singe ?</p></div></a>
+      <a href="/budget-tracker/"><img src="/img/budget.webp" alt="" style="object-position:4% 50%" width="76" height="76"><div><b>Budget Tracker</b><p data-en="What you have left to spend">Ce qu'il vous reste à dépenser</p></div></a>
+      <a href="/Deep-Sea-Vision/"><img src="/img/deepsea.webp" alt="" style="object-position:0 50%" width="76" height="76"><div><b>Deep Sea Vision</b><p data-en="Be the AI of an underwater robot">Devenez l'IA d'un robot sous-marin</p></div></a>
+      <a href="/IERO-NAVIS/"><img src="/img/iero.webp" alt="" width="76" height="76"><div><b>IERO NAVIS</b><p data-en="One week to run a boat company">Une semaine à la tête d'un fabricant de bateaux</p></div></a>
+    </div>
+  </div>
+</main>
+<footer>© Julien Dubuc · Toulon, France</footer>
+
+<script>
+  // Bascule FR / EN : le français est dans la page, l'anglais dans data-en et data-href-en
+  (() => {
+    const T = [...document.querySelectorAll("[data-en]")].map((e) => [e, e.textContent, e.dataset.en]);
+    const H = [...document.querySelectorAll("[data-href-en]")].map((e) => [e, e.getAttribute("href"), e.dataset.hrefEn]);
+    const B = document.querySelectorAll(".lang button");
+    const set = (l) => {
+      const k = l === "en" ? 2 : 1;
+      document.documentElement.lang = l;
+      T.forEach((t) => (t[0].textContent = t[k]));
+      H.forEach((h) => h[0].setAttribute("href", h[k]));
+      B.forEach((b) => b.setAttribute("aria-pressed", b.dataset.l === l));
+    };
+    B.forEach((b) => b.addEventListener("click", () => { set(b.dataset.l); try { localStorage.lang = b.dataset.l; } catch {} }));
+    try { if (localStorage.lang === "en") set("en"); } catch {}
+  })();
+</script>
+</body>
+</html>
